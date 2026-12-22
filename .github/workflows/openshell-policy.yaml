@@ -12,6 +12,10 @@ on:
       - .github/workflows/openshell-policy.yaml
       - managed-agents/self-hosted-sandboxes/openshell/**
       - managed-agents/self-hosted-sandboxes/openshell-policy/**
+
+permissions:
+  contents: read
+
 jobs:
   pytest:
     runs-on: ubuntu-latest
@@ -19,7 +23,9 @@ jobs:
       run:
         working-directory: managed-agents/self-hosted-sandboxes/openshell-policy
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0 (sha-pinned)
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           cache: "pip"
@@ -47,5 +53,7 @@ jobs:
       run:
         working-directory: managed-agents/self-hosted-sandboxes/openshell-policy
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0 (sha-pinned)
+        with:
+          persist-credentials: false
       - run: shellcheck -x start.sh dispatcher/*.sh ../openshell/on-work.sh stack/*.sh examples/*/*.sh scripts/*.sh scripts/ops

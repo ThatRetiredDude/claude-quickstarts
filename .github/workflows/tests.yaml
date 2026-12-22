@@ -10,6 +10,10 @@ on:
     paths:
       - .github/**
       - computer-use-demo/**
+
+permissions:
+  contents: read
+
 jobs:
   ruff:
     runs-on: ubuntu-latest
@@ -17,7 +21,9 @@ jobs:
       run:
         working-directory: computer-use-demo
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0 (sha-pinned)
+        with:
+          persist-credentials: false
       - uses: astral-sh/ruff-action@d0a0e814ec17e92d33be7d24dd922b479f1bcd38 # v1.1.1 (sha-pinned)
         with:
           src: "computer-use-demo"
@@ -31,7 +37,9 @@ jobs:
       run:
         working-directory: computer-use-demo
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0 (sha-pinned)
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           cache: "pip"
@@ -50,7 +58,9 @@ jobs:
       run:
         working-directory: computer-use-demo
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0 (sha-pinned)
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           cache: "pip"
